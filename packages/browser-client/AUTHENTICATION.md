@@ -3,7 +3,7 @@
 Log a user in with their identity wallet instead of a password. The result is an OpenID Connect ID
 token with the claims the flow is configured to return.
 
-Create the authentication flow in [Ver.iD Studio](https://spas.nebula.ver.id/) and register your
+Create the authentication flow in [Ver.iD Studio](https://studio.ver.id/) and register your
 redirect URI on it. The flow must have no client secret to run in the browser; see the
 [README](./README.md#security).
 

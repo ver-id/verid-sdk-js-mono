@@ -1,3 +1,17 @@
+## 0.4.1 (2026-12-21)
+
+### 🩹 Fixes
+
+- Built with tsup 9 and esbuild 0.28. The public API is unchanged.
+
+### 🧱 Updated Dependencies
+
+- Updated @ver-id/core to 0.3.1
+
+### ❤️ Thank You
+
+- Sten Reijers
+
 ## 0.4.0 (2026-11-11)
 
 ### 🚀 Features

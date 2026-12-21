@@ -159,6 +159,19 @@ describe('mountVeridEmbeddedComponent', () => {
       component.destroy();
     });
 
+    it('onClose runs each time the drawer closes, also after the flow completed', () => {
+      const component = mountVeridEmbeddedComponent(bootstrap(container));
+      const onClose = jest.fn();
+      component.onClose(onClose);
+
+      loaderFires(component, 'verid:close');
+      loaderFires(component, 'verid:complete');
+      loaderFires(component, 'verid:close');
+
+      expect(onClose).toHaveBeenCalledTimes(2);
+      component.destroy();
+    });
+
     it('onError receives the error itself', () => {
       const component = mountVeridEmbeddedComponent(bootstrap(container));
       const onError = jest.fn();

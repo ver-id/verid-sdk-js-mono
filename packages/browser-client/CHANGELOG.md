@@ -1,3 +1,19 @@
+## 0.18.1 (2026-12-21)
+
+### 🩹 Fixes
+
+- The guides link to the right places: Ver.iD Studio at https://studio.ver.id/, the GraphQL API at https://graphql.ver.id, and this repository's issue tracker.
+- Built with tsup 9 and esbuild 0.28. The public API is unchanged.
+
+### 🧱 Updated Dependencies
+
+- Updated @ver-id/core to 0.3.1
+
+### ❤️ Thank You
+
+- kuldeep
+- Sten Reijers
+
 ## 0.18.0 (2026-11-11)
 
 ### 🚀 Features

@@ -3,7 +3,7 @@
 Issue credentials to a user's identity wallet, so they can prove those attributes later without
 being verified again.
 
-Create the issuance flow in [Ver.iD Studio](https://spas.nebula.ver.id/) and register your redirect
+Create the issuance flow in [Ver.iD Studio](https://studio.ver.id/) and register your redirect
 URI on it. Issuance in the browser is limited to flows that need no client secret, such as demo
 flows; issue anything else from your backend with
 [`@ver-id/node-client`](https://www.npmjs.com/package/@ver-id/node-client). See the

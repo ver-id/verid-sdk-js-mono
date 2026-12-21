@@ -15,12 +15,16 @@ export interface VeridEmbeddedComponentParams {
 /** The event the loader starts the flow on; on a phone, a later one reopens the drawer. */
 const OPEN_EVENT = 'verid:open';
 
-/** The loader's lifecycle events on the host element, and the component's names for them. */
+/**
+ * The loader's events on the host element, and the component's names for them: the flow's
+ * lifecycle, and the phone drawer's close.
+ */
 const LIFECYCLE_EVENTS: ReadonlyMap<string, string> = new Map([
   ['verid:ready', 'ready'],
   ['verid:complete', 'complete'],
   ['verid:error', 'error'],
   ['verid:cancel', 'cancel'],
+  ['verid:close', 'close'],
 ]);
 
 /** Each loader script this client added, settled once it has run. */
@@ -189,6 +193,10 @@ export class VeridEmbeddedComponentImpl implements VeridEmbeddedComponent {
 
   onCancel(listener: () => void): () => void {
     return this.#listen('cancel', () => listener());
+  }
+
+  onClose(listener: () => void): () => void {
+    return this.#listen('close', () => listener());
   }
 
   // Each call adds its own wrapper: the listener gets no event argument, and the same function

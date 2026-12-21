@@ -23,7 +23,7 @@ pnpm add @ver-id/browser-client
 
 ## Quick start
 
-Create a flow in [Ver.iD Studio](https://spas.nebula.ver.id/) and register your redirect URI on it.
+Create a flow in [Ver.iD Studio](https://studio.ver.id/) and register your redirect URI on it.
 Then create a client for the flow:
 
 ```ts

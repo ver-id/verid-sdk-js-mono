@@ -1,7 +1,6 @@
 # Ver.iD Embedded Browser Client
 
 [![npm version](https://badge.fury.io/js/@ver-id%2Fembedded-browser-client.svg)](https://www.npmjs.com/package/@ver-id/embedded-browser-client)
-[![Build Status](https://github.com/ver-id/verid-sdk-js-mono/workflows/CI/badge.svg)](https://github.com/ver-id/verid-sdk-js-mono/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 [![Browser](https://img.shields.io/badge/Platform-Browser-orange.svg)](https://developer.mozilla.org/)
@@ -118,6 +117,7 @@ throws a `TypeError` when `sessionContext` is not a value from `createSession`.
 | `onComplete(listener)` | The flow finished. It carries no result: fetch that from your backend.                                                             |
 | `onError(listener)`    | An error ended the flow, or stopped it from starting. The listener gets `{ error, error_description? }`.                           |
 | `onCancel(listener)`   | The person cancelled the flow.                                                                                                     |
+| `onClose(listener)`    | On a phone, the person closed the drawer. Not an ending: `open()` shows it again.                                                  |
 
 Each `on*` method returns a function that removes the listener. Attach listeners before
 `open()`: an event that already fired is not replayed.
@@ -128,6 +128,25 @@ After `open()` comes either `onReady` or `onError` (the flow could not start). A
 at most one of `onComplete`, `onError` and `onCancel` follows, and possibly none: a person who
 leaves the page ends the flow silently. So do not wait on any event. Your webhook is where the
 result arrives.
+
+`onClose` is outside that order. It reports the phone drawer, not the flow: it runs each time the
+person closes the drawer (a tap outside it, Escape, the back gesture), whatever the flow's state,
+and the flow stays as it was. Use it to bring back what your page hid while the drawer was open,
+or to show a button that calls `open()` again. It also runs when the person closes the drawer
+after `onComplete`, so check what you already heard before offering to continue:
+
+```ts
+let finished = false;
+component.onComplete(() => {
+  finished = true;
+});
+component.onClose(() => {
+  if (!finished) showContinueButton(() => component.open());
+});
+```
+
+It never runs on desktop, where the card is inline and has nothing to close, nor when you remove
+the card yourself with `destroy()`.
 
 ### Error codes
 
@@ -153,10 +172,22 @@ or after you removed the card) ask your backend for a new session. Mounting an o
 `sessionContext` again fails. Ver.iD's own Try again button, and reopening the phone drawer, stay
 within the flow and need nothing from you.
 
+**An issuance has one attempt.** A request that adds data to an identity app can be handed to one
+app once. If the person cancels in the app, the request expires, or it fails, the flow has ended:
+the card shows no Try again, tells the person to start again on your website, and you hear
+`onError`. Offer your own start button again and create a new session for it. Sharing and
+authentication flows keep Try again, except in two cases.
+
+**A sharing request ends when the person stops it in the app, or after three refused answers.**
+If the person cancels in their app, or their app's answer is refused three times (for example
+because the data expired), the flow has ended in the same way: no Try again, and you hear
+`onError`. After any other failure the card offers Try again and the flow stays open.
+
 ### `verid:` DOM events
 
 The loader also fires the lifecycle as DOM events on `host`, bubbling to `document`:
-`verid:ready`, `verid:complete`, `verid:error` (with the error as `detail`) and `verid:cancel`.
+`verid:ready`, `verid:complete`, `verid:error` (with the error as `detail`) and `verid:cancel`,
+and `verid:close` when the person closes the phone drawer.
 The `on*` methods are built on these; listen to them directly only if you need to.
 
 The loader starts the flow on a `verid:open` event, which is what `open()` sends. To have focus

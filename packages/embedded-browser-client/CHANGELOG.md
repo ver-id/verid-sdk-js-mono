@@ -1,3 +1,22 @@
+## 0.5.0 (2026-12-21)
+
+### 🚀 Features
+
+- New `onClose` listener: it runs each time the person closes the phone drawer (a tap outside it, Escape, the back gesture), whatever the flow's state. It is not an ending: the flow stays as it was and `open()` shows the drawer again. Use it to restore your page or to offer a button that continues. It also runs after `onComplete`, and never on desktop, where the card is inline. The loader fires it as a `verid:close` DOM event on `host`.
+
+  Issuance flows now end after one attempt: when the person cancels in the app, the request expires or it fails, the card offers no Try again and you hear `onError`. Create a new session to let the person start again. Sharing and authentication flows are unchanged.
+
+
+### 🩹 Fixes
+
+- Built with tsup 9 and esbuild 0.28. The public API is unchanged.
+- Sharing flows now end when the person cancels in their app, or after their app's answer is refused three times: the card offers no Try again and you hear `onError`. After any other failure the card still offers Try again and the flow stays open. The `error` code of a flow that ended is now the reason's name, such as `app_cancel` or `attempts_exceeded`; it stays a code for your logs, not for branching.
+
+### ❤️ Thank You
+
+- kuldeep
+- Sten Reijers
+
 ## 0.4.1 (2026-11-24)
 
 ### 🩹 Fixes

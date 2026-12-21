@@ -1,6 +1,6 @@
 {
   "name": "@ver-id/core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Shared core primitives (flow clients, OAuth, cache, errors, types) for the Ver.iD JS SDK packages",
   "license": "MIT",
   "author": "Ver.iD",
@@ -151,7 +151,7 @@
     }
   },
   "devDependencies": {
-    "tsup": "^8.5.1"
+    "tsup": "^9.0.0"
   },
   "nx": {
     "tags": [

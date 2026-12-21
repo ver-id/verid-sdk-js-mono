@@ -4,7 +4,7 @@ Receive verified credentials from a user's identity wallet, such as an ID card, 
 data, instead of checking documents by hand. This is a disclosure flow: the user chooses to share
 the credentials your flow asks for.
 
-Create a disclosure flow in [Ver.iD Studio](https://spas.nebula.ver.id/), choose the credentials it
+Create a disclosure flow in [Ver.iD Studio](https://studio.ver.id/), choose the credentials it
 requests, register your redirect URI, and copy its flow id and client secret. Configuration, cache
 stores, errors and security notes are in the [README](./README.md).
 

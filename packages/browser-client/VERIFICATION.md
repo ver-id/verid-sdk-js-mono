@@ -3,7 +3,7 @@
 Ask a user to share credentials from their identity wallet, for example for Know-Your-Customer (KYC)
 or Know-Your-Business (KYB) checks. The result holds the shared credentials and their attributes.
 
-Create the disclosure flow in [Ver.iD Studio](https://spas.nebula.ver.id/), choose the credentials
+Create the disclosure flow in [Ver.iD Studio](https://studio.ver.id/), choose the credentials
 it asks for, and register your redirect URI on it. The flow must have no client secret to run in the
 browser; see the [README](./README.md#security).
 

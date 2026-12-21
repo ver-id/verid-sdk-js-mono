@@ -1,6 +1,6 @@
 {
   "name": "@ver-id/embedded-browser-client",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Ver.iD embedded-mode browser SDK: loads Ver.iD's embedded card into your page and surfaces the flow lifecycle as typed events",
   "license": "MIT",
   "author": "Ver.iD",
@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "jest-environment-jsdom": "^30.3.0",
-    "tsup": "^8.5.1"
+    "tsup": "^9.0.0"
   },
   "nx": {
     "tags": [

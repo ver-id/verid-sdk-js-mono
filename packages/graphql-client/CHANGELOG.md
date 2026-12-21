@@ -1,3 +1,23 @@
+## 0.15.0 (2026-12-21)
+
+### 🚀 Features
+
+- The schema types are generated with GraphQL Code Generator 8, which no longer emits its helper types. `Exact`, `MakeOptional`, `MakeMaybe`, `MakeEmpty` and `Incremental` are no longer exported; if you used one, declare it in your own code. The schema types now also describe the migration of a disclosure, issuance or verification to its credential's live version: `DisclosureCredentialMigration`, `IssuanceCredentialMigration`, `MappingIssuanceMigration` and `MappingVerificationMigration` with their attribute and link types, and the arguments of the four `migrate…` mutations.
+
+### 🩹 Fixes
+
+- The guides link to the right places: Ver.iD Studio at https://studio.ver.id/, the GraphQL API at https://graphql.ver.id, and this repository's issue tracker.
+- Built with tsup 9 and esbuild 0.28. The public API is unchanged.
+
+### 🧱 Updated Dependencies
+
+- Updated @ver-id/core to 0.3.1
+
+### ❤️ Thank You
+
+- kuldeep
+- Sten Reijers
+
 ## 0.14.0 (2026-11-11)
 
 ### 🚀 Features

@@ -23,6 +23,9 @@ export interface VeridEmbeddedError {
  * embed origins hears only `onError`: `origin_not_allowed`, or the error that stopped the flow
  * before its origin was checked.
  *
+ * `onClose` is not part of that order: it reports the phone drawer, not the flow, and can run at
+ * any time after `onReady` or a first `onError`, any number of times, on every page.
+ *
  * @public
  */
 export interface VeridEmbeddedComponent {
@@ -51,6 +54,16 @@ export interface VeridEmbeddedComponent {
    * @returns A function that removes the listener.
    */
   onCancel(listener: () => void): () => void;
+  /**
+   * Runs `listener` each time the person closes the phone drawer: a tap outside it, Escape, or
+   * the back gesture. It is not an ending. The flow stays as it was, finished or not, and
+   * `open()` shows the drawer again. It runs whatever the flow's state, so after `onComplete`
+   * it means the person dismissed the result. It never runs on desktop, where the card is
+   * inline, nor when you remove the card yourself with `destroy()`.
+   *
+   * @returns A function that removes the listener.
+   */
+  onClose(listener: () => void): () => void;
 
   /** The element Ver.iD's loader renders the card into, inside the mount's `container`. */
   readonly host: HTMLElement;

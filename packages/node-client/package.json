@@ -1,6 +1,6 @@
 {
   "name": "@ver-id/node-client",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "description": "Ver.iD Node.js SDK for decentralized identity authentication, disclosure, and issuance flows",
   "license": "MIT",
   "author": "Ver.iD",
@@ -59,7 +59,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@ver-id/core": "^0.3.0"
+    "@ver-id/core": "^0.3.1"
   },
   "peerDependencies": {
     "@aws-sdk/client-dynamodb": ">=3.0.0",
@@ -82,7 +82,7 @@
     }
   },
   "devDependencies": {
-    "tsup": "^8.5.1"
+    "tsup": "^9.0.0"
   },
   "nx": {
     "tags": [

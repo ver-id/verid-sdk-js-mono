@@ -1,10 +1,5 @@
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -6905,6 +6900,11 @@ export type DisclosureCredential = Model & {
   issuer?: Maybe<Issuer>;
   /** The uuid of the issuer. Null means any issuer under the trust is accepted. */
   issuerUuid?: Maybe<Scalars['UUID']['output']>;
+  /**
+   * The migration of the bound version to the credential's live version. Null
+   * while the bound version is the live one.
+   */
+  migration?: Maybe<DisclosureCredentialMigration>;
   /** The trust the trustUuid belongs to. */
   trust?: Maybe<Trust>;
   /** The uuid of the trust. Configured after creation and required at activation. */
@@ -6943,6 +6943,36 @@ export enum DisclosureCredentialFilteringField {
   TrustUuid = 'trustUuid',
   Uuid = 'uuid'
 }
+
+/**
+ * The migration of a disclosure credential to the credential's live version.
+ * Evaluated on read, never stored, and absent while the bound version is the
+ * live one.
+ */
+export type DisclosureCredentialMigration = {
+  __typename?: 'DisclosureCredentialMigration';
+  /** The requested attributes, one row each. */
+  attributes: Array<DisclosureCredentialMigrationAttribute>;
+  /** The bound version. */
+  from: CredentialVersion;
+  /** The live version. */
+  to: CredentialVersion;
+};
+
+/**
+ * One requested attribute of the bound version and its equivalent in the live
+ * version. Attributes match on their format identity (the mdoc namespace and
+ * element identifier, the SD-JWT claim path, the Yivi id, and so on), never on
+ * uuid: a new version carries new attribute uuids. No equivalent means the
+ * attribute is removed from the request by the migration.
+ */
+export type DisclosureCredentialMigrationAttribute = {
+  __typename?: 'DisclosureCredentialMigrationAttribute';
+  /** The attribute of the bound version. */
+  from: Attribute;
+  /** The matching attribute of the live version, if any. */
+  to?: Maybe<Attribute>;
+};
 
 /** Fields which can be used to sort flow disclosure field on. Value must be camel case. */
 export enum DisclosureCredentialSortEnum {
@@ -13216,6 +13246,11 @@ export type IssuanceCredential = Model & {
   /** The meta type of the credential */
   metaType: IssuanceCredentialMetaType;
   /**
+   * The migration of the bound version to the credential's live version. Null
+   * while the bound version is the live one.
+   */
+  migration?: Maybe<IssuanceCredentialMigration>;
+  /**
    * The trust the trustUuid belongs to. Null until the issuing trust issuer is
    * configured (mirrors `trustUuid`).
    */
@@ -13461,6 +13496,36 @@ export type IssuanceCredentialMetaYiviSortInput = {
   direction: OrderDirection;
   /** The field to sort on. */
   field: IssuanceCredentialMetaYiviSortEnum;
+};
+
+/**
+ * The migration of an issuance credential to the credential's live version.
+ * Evaluated on read, never stored, and absent while the bound version is the
+ * live one.
+ */
+export type IssuanceCredentialMigration = {
+  __typename?: 'IssuanceCredentialMigration';
+  /** The issued attributes, one row each. */
+  attributes: Array<IssuanceCredentialMigrationAttribute>;
+  /** The bound version. */
+  from: CredentialVersion;
+  /** The live version. */
+  to: CredentialVersion;
+};
+
+/**
+ * One issued attribute of the bound version and its equivalent in the live
+ * version. Attributes match on their format identity (the mdoc namespace and
+ * element identifier, the SD-JWT claim path, the Yivi id, and so on), never on
+ * uuid: a new version carries new attribute uuids. No equivalent means the
+ * attribute is no longer issued after the migration.
+ */
+export type IssuanceCredentialMigrationAttribute = {
+  __typename?: 'IssuanceCredentialMigrationAttribute';
+  /** The attribute of the bound version. */
+  from: Attribute;
+  /** The matching attribute of the live version, if any. */
+  to?: Maybe<Attribute>;
 };
 
 /** Fields which can be used to sort flow issuance field on. Value must be camel case. */
@@ -14759,6 +14824,11 @@ export type MappingIssuance = Model & {
   mappingIssuanceAttributes: MappingIssuanceAttributeConnection;
   /** A list of links belonging to this mapping. */
   mappingIssuanceLinks: MappingIssuanceLinkConnection;
+  /**
+   * The migration of the links that point at a superseded version to the live
+   * version. Null while every link points at a live version.
+   */
+  migration?: Maybe<MappingIssuanceMigration>;
   /** The name of the mappingIssuance. */
   name: Scalars['NonEmpty']['output'];
   /** The organization, this mappingIssuance belongs to. */
@@ -15003,6 +15073,48 @@ export type MappingIssuanceLinkSortInput = {
   field: MappingIssuanceLinkSortEnum;
 };
 
+/**
+ * The migration of an issuance mapping's links to the live versions of their
+ * credentials. Evaluated on read, never stored, and absent while no link points
+ * at a superseded version.
+ */
+export type MappingIssuanceMigration = {
+  __typename?: 'MappingIssuanceMigration';
+  /** The links that point at a superseded version. */
+  links: Array<MappingIssuanceMigrationLink>;
+};
+
+/**
+ * One attribute of a link to a superseded version and its equivalent in the
+ * live version. Attributes match on their format identity (the mdoc namespace
+ * and element identifier, the SD-JWT claim path, the Yivi id, and so on), never
+ * on uuid: a new version carries new attribute uuids. No equivalent means the
+ * attribute, with its claims, is removed from the link by the migration.
+ */
+export type MappingIssuanceMigrationAttribute = {
+  __typename?: 'MappingIssuanceMigrationAttribute';
+  /** The attribute of the superseded version. */
+  from: Attribute;
+  /** The matching attribute of the live version, if any. */
+  to?: Maybe<Attribute>;
+};
+
+/**
+ * A link of the mapping that points at a superseded version of a credential
+ * with a live version. The migration moves it to the live version in place.
+ */
+export type MappingIssuanceMigrationLink = {
+  __typename?: 'MappingIssuanceMigrationLink';
+  /** The attributes of the link, one row each. */
+  attributes: Array<MappingIssuanceMigrationAttribute>;
+  /** The superseded version the link points at. */
+  from: CredentialVersion;
+  /** The live version the link moves to. */
+  to: CredentialVersion;
+  /** The link's uuid. */
+  uuid: Scalars['UUID']['output'];
+};
+
 /** Fields which can be used to sort mappingIssuances on. Value must be camel case. */
 export enum MappingIssuanceSortEnum {
   CreatedAt = 'createdAt',
@@ -15038,6 +15150,11 @@ export type MappingVerification = Model & {
   mappingVerificationClaims: MappingVerificationClaimConnection;
   /** A list of links belonging to this verification. */
   mappingVerificationLinks: MappingVerificationLinkConnection;
+  /**
+   * The migration of the links that point at a superseded version to the live
+   * version. Null while every link points at a live version.
+   */
+  migration?: Maybe<MappingVerificationMigration>;
   /** The name of the mappingVerification. */
   name: Scalars['NonEmpty']['output'];
   /** The organization, this mappingVerification belongs to. */
@@ -15290,6 +15407,50 @@ export type MappingVerificationLinkSortInput = {
   direction: OrderDirection;
   /** The field to sort on. */
   field: MappingVerificationLinkSortEnum;
+};
+
+/**
+ * The migration of a verification mapping's links to the live versions of their
+ * credentials. Evaluated on read, never stored, and absent while no link points
+ * at a superseded version.
+ */
+export type MappingVerificationMigration = {
+  __typename?: 'MappingVerificationMigration';
+  /** The links that point at a superseded version. */
+  links: Array<MappingVerificationMigrationLink>;
+};
+
+/**
+ * One attribute of a link to a superseded version and its equivalent in the
+ * live version. Attributes match on their format identity (the mdoc namespace
+ * and element identifier, the SD-JWT claim path, the Yivi id, and so on), never
+ * on uuid: a new version carries new attribute uuids. No equivalent means the
+ * attribute is removed from the link by the migration.
+ */
+export type MappingVerificationMigrationAttribute = {
+  __typename?: 'MappingVerificationMigrationAttribute';
+  /** The attribute of the superseded version. */
+  from: Attribute;
+  /** The matching attribute of the live version, if any. */
+  to?: Maybe<Attribute>;
+};
+
+/**
+ * A link of the mapping that points at a superseded version of a credential
+ * with a live version. The migration moves it to the live version in place.
+ */
+export type MappingVerificationMigrationLink = {
+  __typename?: 'MappingVerificationMigrationLink';
+  /** The attributes of the link, one row each. */
+  attributes: Array<MappingVerificationMigrationAttribute>;
+  /** The name of the claim the link belongs to. */
+  claimName: Scalars['NonEmpty']['output'];
+  /** The superseded version the link points at. */
+  from: CredentialVersion;
+  /** The live version the link moves to. */
+  to: CredentialVersion;
+  /** The link's uuid. */
+  uuid: Scalars['UUID']['output'];
 };
 
 /** Fields which can be used to sort mappingVerifications on. Value must be camel case. */
@@ -16219,6 +16380,35 @@ export type Mutation = {
   loginByOpenIdToken: UserToken;
   /** Log in a user using password. */
   loginByPassword: UserToken;
+  /**
+   * Migrate a disclosure credential to the credential's live version: the row
+   * re-points, its attributes follow where the live version has an equivalent
+   * and are removed where it has none. The disclosure must be INACTIVE, and
+   * its mappings migrate on their own before it activates again.
+   */
+  migrateDisclosureCredential: DisclosureCredential;
+  /**
+   * Migrate an issuance credential to the credential's live version: the row
+   * re-points, its attributes follow where the live version has an equivalent
+   * and are removed where it has none. The issuance must be INACTIVE, and its
+   * mappings migrate on their own before it activates again.
+   */
+  migrateIssuanceCredential: IssuanceCredential;
+  /**
+   * Migrate the mapping's links that point at a superseded version to the live
+   * version: each link re-points in place, and its attributes follow where the
+   * live version has an equivalent and are removed where it has none, claims
+   * included. The mapping must be INACTIVE; the issuances using it activate
+   * again afterwards.
+   */
+  migrateMappingIssuance: MappingIssuance;
+  /**
+   * Migrate the mapping's links that point at a superseded version to the live
+   * version: each link re-points in place, and its attributes follow where the
+   * live version has an equivalent and are removed where it has none. The
+   * mapping must be INACTIVE; the flows using it activate again afterwards.
+   */
+  migrateMappingVerification: MappingVerification;
   /** Move a flow credential to new or existing groups */
   moveDisclosureCredential: DisclosureGroup;
   /** Move a flow credential to new or existing groups */
@@ -18490,6 +18680,26 @@ export type MutationLoginByOpenIdTokenArgs = {
 
 export type MutationLoginByPasswordArgs = {
   input: LoginByPasswordInput;
+};
+
+
+export type MutationMigrateDisclosureCredentialArgs = {
+  uuid: Scalars['UUID']['input'];
+};
+
+
+export type MutationMigrateIssuanceCredentialArgs = {
+  uuid: Scalars['UUID']['input'];
+};
+
+
+export type MutationMigrateMappingIssuanceArgs = {
+  uuid: Scalars['UUID']['input'];
+};
+
+
+export type MutationMigrateMappingVerificationArgs = {
+  uuid: Scalars['UUID']['input'];
 };
 
 

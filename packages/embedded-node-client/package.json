@@ -1,6 +1,6 @@
 {
   "name": "@ver-id/embedded-node-client",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Ver.iD embedded-mode Node.js SDK: creates embedded sessions and finishes them from Ver.iD's signed webhook",
   "license": "MIT",
   "author": "Ver.iD",
@@ -60,7 +60,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@ver-id/core": "^0.3.0"
+    "@ver-id/core": "^0.3.1"
   },
   "peerDependencies": {
     "@aws-sdk/client-dynamodb": ">=3.0.0",
@@ -83,7 +83,7 @@
     }
   },
   "devDependencies": {
-    "tsup": "^8.5.1"
+    "tsup": "^9.0.0"
   },
   "nx": {
     "tags": [

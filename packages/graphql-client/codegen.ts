@@ -51,15 +51,13 @@ const config: CodegenConfig = {
       preset: 'near-operation-file',
       presetConfig: {
         extension: '.gql.ts',
-        // Relative path from each generated file to schema types
-        // Note: .js extension added via postcodegen script
-        baseTypesPath: '../../contrib/graphql/schema-types',
-        importTypesNamespace: 'Types',
       },
       plugins: ['typescript-operations', 'typed-document-node'],
       config: {
         useTypeImports: true,
-        emitLegacyCommonJSImports: false,
+        // Imported only by the operations that use an input type or enum.
+        importSchemaTypesFrom: './src/contrib/graphql/schema-types.js',
+        importExtension: '.js',
         defaultScalarType: 'unknown',
         scalars: scalarMap,
         enumsAsConst: true,

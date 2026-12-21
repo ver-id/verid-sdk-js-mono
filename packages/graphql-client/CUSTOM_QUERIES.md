@@ -32,7 +32,7 @@ First, create your GraphQL client:
 import { createVeridGraphQLClient } from '@ver-id/graphql-client';
 
 const client = createVeridGraphQLClient({
-  uri: 'https://api.ver.id/graphql',
+  uri: 'https://graphql.ver.id',
   getAccessToken: async () => {
     // Return your OAuth access token
     return 'your-access-token';
@@ -149,7 +149,7 @@ The codegen is configured in `codegen.ts`:
 
 ```typescript
 {
-  schema: 'https://api.ver.id/graphql',
+  schema: 'https://graphql.ver.id',
   documents: 'src/operations/**/*.graphql',
   generates: {
     // Generated types appear next to your .graphql files
@@ -623,5 +623,5 @@ await client.mutate({
 
 For questions and issues:
 
-- GitHub Issues: [ver-id/verid-sdk-js](https://github.com/ver-id/verid-sdk-js/issues)
+- GitHub Issues: [ver-id/verid-sdk-js-mono](https://github.com/ver-id/verid-sdk-js-mono/issues)
 - Documentation: [Ver.iD Docs](https://docs.ver.id)

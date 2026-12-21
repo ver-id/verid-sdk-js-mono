@@ -3,7 +3,7 @@
 Issue credentials, such as a membership card, a certificate or a licence, to a user's identity
 wallet. The user can then prove those attributes elsewhere without being verified again.
 
-Create an issuance flow in [Ver.iD Studio](https://spas.nebula.ver.id/), choose the credentials it
+Create an issuance flow in [Ver.iD Studio](https://studio.ver.id/), choose the credentials it
 issues, register your redirect URI, and copy its flow id and client secret. Configuration, cache
 stores, errors and security notes are in the [README](./README.md).
 

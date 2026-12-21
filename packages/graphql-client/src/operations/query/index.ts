@@ -10,3 +10,7 @@ export * from './findTrust.gql.js';
 export * from './findManyTrusts.gql.js';
 export * from './findManyTrustApps.gql.js';
 export * from './findManyTrustIssuers.gql.js';
+
+// Every generated operation exports the same Incremental helper; naming one
+// source keeps the star re-exports above from colliding.
+export type { Incremental } from './findAttribute.gql.js';
